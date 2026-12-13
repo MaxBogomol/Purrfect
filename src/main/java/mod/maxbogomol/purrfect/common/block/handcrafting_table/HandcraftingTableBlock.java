@@ -2,19 +2,13 @@ package mod.maxbogomol.purrfect.common.block.handcrafting_table;
 
 import mod.maxbogomol.purrfect.api.handcrafting.HandcraftingHandler;
 import mod.maxbogomol.purrfect.api.handcrafting.HandcraftingTab;
-import mod.maxbogomol.purrfect.common.gui.menu.HandcraftingTableMenu;
 import mod.maxbogomol.purrfect.common.network.PurrfectPacketHandler;
 import mod.maxbogomol.purrfect.common.network.block.HandcraftingOpenMenuPacket;
-import mod.maxbogomol.purrfect.common.network.block.HandcraftingRecipeCraftPacket;
 import mod.maxbogomol.purrfect.registry.common.PurrfectHandcraftingTabs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -33,14 +27,12 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.stream.Stream;
 
 public class HandcraftingTableBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock  {
-
     private static final VoxelShape SHAPE = Stream.of(
             Block.box(0, 0, 0, 16, 3, 16),
             Block.box(3, 3, 3, 13, 7, 13),

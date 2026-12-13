@@ -28,7 +28,6 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 public class FishBlock extends PlushBlock {
-
     private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 4, 12);
 
     public FishBlock(Properties properties) {

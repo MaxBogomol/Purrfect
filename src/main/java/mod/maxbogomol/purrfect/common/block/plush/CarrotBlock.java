@@ -19,7 +19,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nonnull;
 
 public class CarrotBlock extends FishBlock {
-
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 4, 13);
 
     public CarrotBlock(Properties properties) {

@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Optional;
 
 public class FlagRenderer implements BlockEntityRenderer<FlagBlockEntity> {
-
     public static final TextureAtlasSprite spriteStandard = RenderUtil.getSprite(new ResourceLocation(Purrfect.MOD_ID, "flag/pride"));
 
     @Override

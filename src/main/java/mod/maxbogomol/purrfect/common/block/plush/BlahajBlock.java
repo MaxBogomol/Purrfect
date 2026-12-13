@@ -22,7 +22,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class BlahajBlock extends PlushBlock {
-
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 4, 13);
 
     public BlahajBlock(Properties properties) {

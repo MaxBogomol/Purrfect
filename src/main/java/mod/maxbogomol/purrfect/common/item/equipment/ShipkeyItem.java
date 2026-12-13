@@ -28,7 +28,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class ShipkeyItem extends Item {
-
     public ShipkeyItem(Properties properties) {
         super(properties);
     }

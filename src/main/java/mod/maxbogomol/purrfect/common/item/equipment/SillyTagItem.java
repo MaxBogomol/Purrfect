@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class SillyTagItem extends Item {
-
     public static ArrayList<String> tagList = new ArrayList<>();
     public static ArrayList<String> specialTagList = new ArrayList<>();
 

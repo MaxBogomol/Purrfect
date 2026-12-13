@@ -36,7 +36,6 @@ import javax.annotation.Nullable;
 import java.util.stream.Stream;
 
 public class BowlBlock extends HorizontalDirectionalBlock implements EntityBlock, SimpleWaterloggedBlock  {
-
     private static final VoxelShape BOWL_SHAPE = Stream.of(
             Block.box(3, 0, 3, 13, 1, 13),
             Block.box(2, 1, 2, 14, 4, 14)

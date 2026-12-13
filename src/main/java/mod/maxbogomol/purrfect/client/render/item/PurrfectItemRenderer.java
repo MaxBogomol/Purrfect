@@ -19,7 +19,6 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public class PurrfectItemRenderer extends BlockEntityWithoutLevelRenderer {
-
     public static ItemStack flagpole;
 
     public PurrfectItemRenderer(BlockEntityRenderDispatcher blockEntityRenderDispatcher, EntityModelSet entityModelSet) {

@@ -6,7 +6,6 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
 public class YarnModel extends CustomBlockModel {
-
     public YarnModel(ModelPart root) {
         super(root);
     }

@@ -42,7 +42,6 @@ import java.util.List;
 import java.util.UUID;
 
 public class CollarItem extends BaseCurioItem {
-
     public CollarItem(Properties properties) {
         super(properties);
     }

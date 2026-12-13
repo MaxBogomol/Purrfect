@@ -21,7 +21,6 @@ import java.awt.*;
 import java.util.function.Supplier;
 
 public class BlahajHeartsPacket extends PositionClientPacket {
-
     public BlahajHeartsPacket(double x, double y, double z) {
         super(x, y, z);
     }

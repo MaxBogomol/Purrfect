@@ -9,7 +9,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 public class PurrfectRenderBlockItem extends BlockItem {
-
     public PurrfectRenderBlockItem(Block block, Properties properties) {
         super(block, properties);
     }

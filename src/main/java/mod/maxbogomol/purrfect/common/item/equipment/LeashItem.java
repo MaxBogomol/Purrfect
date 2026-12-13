@@ -22,7 +22,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class LeashItem extends Item {
-
     public static LeashColor LEASH = LeashColor.create(Purrfect.MOD_ID, "leash");
     public static LeashColor WHITE = LeashColor.create(Purrfect.MOD_ID, "white");
     public static LeashColor LIGHT_GRAY = LeashColor.create(Purrfect.MOD_ID, "light_gray");

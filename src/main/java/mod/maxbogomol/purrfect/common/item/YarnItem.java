@@ -13,7 +13,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class YarnItem extends Item {
-
     public static YarnColor WHITE = YarnColor.create(Purrfect.MOD_ID, "white");
     public static YarnColor LIGHT_GRAY = YarnColor.create(Purrfect.MOD_ID, "light_gray");
     public static YarnColor GRAY = YarnColor.create(Purrfect.MOD_ID, "gray");

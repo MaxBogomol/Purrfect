@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class YarnRenderer<T extends YarnEntity> extends EntityRenderer<T> {
-
     public static final ResourceLocation spriteStandard = new ResourceLocation(Purrfect.MOD_ID, "textures/yarn/white.png");
     public static final TextureAtlasSprite trailSpriteStandard = RenderUtil.getSprite(new ResourceLocation(Purrfect.MOD_ID, "yarn/white_trail"));
 

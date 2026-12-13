@@ -23,7 +23,6 @@ import javax.annotation.Nullable;
 import java.util.Map;
 
 public class FlagWallBlock extends FlagBlock implements EntityBlock, SimpleWaterloggedBlock {
-
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final Map<Direction, VoxelShape> SHAPES = Maps.newEnumMap(ImmutableMap.of(Direction.NORTH, Block.box(6.5, 5, 13, 9.5, 16, 16), Direction.SOUTH, Block.box(6.5, 5, 0, 9.5, 16, 3), Direction.WEST, Block.box(13, 5, 6.5, 16, 16, 9.5), Direction.EAST, Block.box(0, 5, 6.5, 3, 16, 9.5)));
 

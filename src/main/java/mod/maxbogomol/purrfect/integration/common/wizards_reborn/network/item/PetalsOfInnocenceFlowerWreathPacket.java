@@ -17,7 +17,6 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.function.Supplier;
 
 public class PetalsOfInnocenceFlowerWreathPacket extends PositionClientPacket {
-
     public PetalsOfInnocenceFlowerWreathPacket(double x, double y, double z) {
         super(x, y, z);
     }

@@ -19,7 +19,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nonnull;
 
 public class ShrimpBlock extends FishBlock {
-
     private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 8, 12);
 
     public ShrimpBlock(Properties properties) {

@@ -10,7 +10,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 public class PurrfectRenderStandingAndWallBlockItem extends StandingAndWallBlockItem {
-
     public PurrfectRenderStandingAndWallBlockItem(Block block, Block wallBlock, Properties properties, Direction attachmentDirection) {
         super(block, wallBlock, properties, attachmentDirection);
     }

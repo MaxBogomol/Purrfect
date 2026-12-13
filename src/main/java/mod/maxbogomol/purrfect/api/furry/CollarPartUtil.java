@@ -7,7 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.GsonHelper;
 
 public class CollarPartUtil {
-
     public static CollarPart deserializeCollarPartColor(JsonObject json) {
         String collarPartName = GsonHelper.getAsString(json, "collar_part");
         CollarPart collarPart = CollarPartHandler.COLOR.getCollarPart(collarPartName);

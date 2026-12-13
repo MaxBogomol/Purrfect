@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Random;
 
 public class FlagBlockEntity extends BlockEntityBase implements TickableBlockEntity {
-
     public List<List<Vec3>> pointsStandard = createPoints();
     public List<List<Vec3>> points = createPoints();
     public List<List<Vec3>> pointsOld = createPoints();

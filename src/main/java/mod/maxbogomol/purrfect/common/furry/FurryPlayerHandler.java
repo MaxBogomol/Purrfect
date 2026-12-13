@@ -25,7 +25,6 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class FurryPlayerHandler {
-
     public static void leashedTick(TickEvent.LevelTickEvent event) {
         Level level = event.level;
         if (!level.isClientSide()) {

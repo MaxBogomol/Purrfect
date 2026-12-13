@@ -30,7 +30,6 @@ import javax.annotation.Nullable;
 import java.util.stream.Stream;
 
 public class PharmacistTableBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock  {
-
     private static final VoxelShape SHAPE = Stream.of(
             Block.box(0, 0, 0, 16, 2, 16),
             Block.box(3, 2, 3, 13, 10, 13),

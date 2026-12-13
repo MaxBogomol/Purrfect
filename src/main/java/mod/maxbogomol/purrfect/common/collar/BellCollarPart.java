@@ -1,7 +1,6 @@
 package mod.maxbogomol.purrfect.common.collar;
 
 public class BellCollarPart extends AccessoryCollarPart {
-
     public BellCollarPart(String id) {
         super(id);
     }

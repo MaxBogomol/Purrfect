@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CollarModularModel extends CustomModel {
-
     public CollarModularModel(BakedModel baseModel, CustomItemOverrides itemOverrides) {
         super(baseModel, itemOverrides);
     }

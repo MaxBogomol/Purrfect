@@ -24,7 +24,6 @@ import javax.annotation.Nonnull;
 import java.util.List;
 
 public class FlowerWreathItem extends BaseCurioItem {
-
     public static FlowerWreathColor DANDELION = new FlowerWreathColor("dandelion");
     public static FlowerWreathColor POPPY = new FlowerWreathColor("poppy");
     public static FlowerWreathColor BLUE_ORCHID = new FlowerWreathColor("blue_orchid");
@@ -105,13 +104,10 @@ public class FlowerWreathItem extends BaseCurioItem {
             return new ResourceLocation(modId, "textures/entity/curio/flower_wreath/" + texture + ".png");
         }
 
-        public void onLivingDamage(LivingDamageEvent event) {
-
-        }
+        public void onLivingDamage(LivingDamageEvent event) {}
     }
 
     public static class PinkPetalsColor extends FlowerWreathColor {
-
         public PinkPetalsColor(String modId, String texture) {
             super(modId, texture);
         }
@@ -129,7 +125,6 @@ public class FlowerWreathItem extends BaseCurioItem {
     }
 
     public static class WitherRoseColor extends FlowerWreathColor {
-
         public WitherRoseColor(String modId, String texture) {
             super(modId, texture);
         }

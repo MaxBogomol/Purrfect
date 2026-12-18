@@ -91,6 +91,8 @@ public class PurrfectCreativeTabs {
                     .subTitle(Component.translatable("creative_tab.purrfect.sub.furry_things"))
                     .withSubTabImage(new ResourceLocation(Purrfect.MOD_ID, "textures/gui/purrfect_sub_tab.png"));
 
+    public static final SubCreativeTab TAG = SubCreativeTab.create();
+
     public static final SubCreativeTab TAGS =
             SubCreativeTab.create().subIcon(() -> {
                         ItemStack tag = new ItemStack(PurrfectItems.SILLY_TAG.get());
@@ -130,7 +132,7 @@ public class PurrfectCreativeTabs {
             multiCreativeTab.addSubTab(FLAGS);
             multiCreativeTab.addSubTab(GRAPHICS);
 
-            THINGS.addSubTab(PLUSHIES).addSubTab(FLOWER_WREATHS).addSubTab(COLLAR).addSubTab(FURRY_THINGS).addSubTab(TAGS).addSubTab(FLAGS).addSubTab(GRAPHICS);
+            THINGS.addSubTab(PLUSHIES).addSubTab(FLOWER_WREATHS).addSubTab(COLLAR).addSubTab(FURRY_THINGS).addSubTab(TAG).addSubTab(FLAGS).addSubTab(GRAPHICS);
         }
     }
 
@@ -265,7 +267,7 @@ public class PurrfectCreativeTabs {
             addInSub(event, FURRY_THINGS, PurrfectItems.NETHERITE_SHIPKEY);
 
             //TAGS
-            addInSub(event, TAGS, PurrfectItems.SILLY_TAG);
+            addInSub(event, TAG, PurrfectItems.SILLY_TAG);
             addInSub(TAGS, SillyTagItem.getAllItems(PurrfectItems.SILLY_TAG.get()));
 
             //FLAGS

@@ -164,7 +164,7 @@ public class PurrfectCreativeTabs {
             addInSub(event, PLUSHIES, PurrfectItems.FISH_PLUSH);
             addInSub(event, PLUSHIES, PurrfectItems.CARROT_PLUSH);
 
-            //FLOWER_WREATHS
+            //FLOWER WREATHS
             addInSub(event, FLOWER_WREATHS, PurrfectItems.DANDELION_FLOWER_WREATH);
             addInSub(event, FLOWER_WREATHS, PurrfectItems.POPPY_FLOWER_WREATH);
             addInSub(event, FLOWER_WREATHS, PurrfectItems.BLUE_ORCHID_FLOWER_WREATH);
@@ -198,7 +198,7 @@ public class PurrfectCreativeTabs {
             addInSub(event, COLLAR, PurrfectItems.COLLAR);
             addInSub(COLLARS, CollarItem.getAllItems(PurrfectItems.COLLAR.get()));
 
-            //FURRY_THINGS
+            //FURRY THINGS
             addInSub(event, FURRY_THINGS, PurrfectItems.LEASH);
             addInSub(event, FURRY_THINGS, PurrfectItems.WHITE_LEASH);
             addInSub(event, FURRY_THINGS, PurrfectItems.LIGHT_GRAY_LEASH);
@@ -218,6 +218,24 @@ public class PurrfectCreativeTabs {
             addInSub(event, FURRY_THINGS, PurrfectItems.PINK_LEASH);
             addInSub(event, FURRY_THINGS, PurrfectItems.RAINBOW_LEASH);
             addInSub(event, FURRY_THINGS, PurrfectItems.CHAIN_LEASH);
+
+            addInSub(event, FURRY_THINGS, PurrfectItems.WHITE_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.LIGHT_GRAY_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.GRAY_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.BLACK_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.BROWN_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.RED_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.ORANGE_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.YELLOW_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.LIME_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.GREEN_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.CYAN_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.LIGHT_BLUE_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.BLUE_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.PURPLE_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.MAGENTA_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.PINK_CLICKER);
+            addInSub(event, FURRY_THINGS, PurrfectItems.RAINBOW_CLICKER);
 
             addInSub(event, FURRY_THINGS, PurrfectItems.WHITE_YARN);
             addInSub(event, FURRY_THINGS, PurrfectItems.LIGHT_GRAY_YARN);

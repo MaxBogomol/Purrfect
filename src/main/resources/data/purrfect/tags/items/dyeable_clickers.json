@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "purrfect:white_clicker",
+    "purrfect:light_gray_clicker",
+    "purrfect:gray_clicker",
+    "purrfect:black_clicker",
+    "purrfect:brown_clicker",
+    "purrfect:red_clicker",
+    "purrfect:orange_clicker",
+    "purrfect:yellow_clicker",
+    "purrfect:lime_clicker",
+    "purrfect:green_clicker",
+    "purrfect:cyan_clicker",
+    "purrfect:light_blue_clicker",
+    "purrfect:blue_clicker",
+    "purrfect:purple_clicker",
+    "purrfect:magenta_clicker",
+    "purrfect:pink_clicker",
+    "purrfect:rainbow_clicker"
+  ]
+}

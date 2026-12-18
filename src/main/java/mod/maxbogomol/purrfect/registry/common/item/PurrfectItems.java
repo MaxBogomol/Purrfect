@@ -117,6 +117,24 @@ public class PurrfectItems {
     public static final RegistryObject<Item> RAINBOW_LEASH = ITEMS.register("rainbow_leash", () -> new LeashItem(LeashItem.RAINBOW, new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> CHAIN_LEASH = ITEMS.register("chain_leash", () -> new LeashItem(LeashItem.CHAIN, new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> WHITE_CLICKER = ITEMS.register("white_clicker", () -> new LeashItem(LeashItem.WHITE, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> LIGHT_GRAY_CLICKER = ITEMS.register("light_gray_clicker", () -> new LeashItem(LeashItem.LIGHT_GRAY, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> GRAY_CLICKER = ITEMS.register("gray_clicker", () -> new LeashItem(LeashItem.GRAY, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BLACK_CLICKER = ITEMS.register("black_clicker", () -> new LeashItem(LeashItem.BLACK, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BROWN_CLICKER = ITEMS.register("brown_clicker", () -> new LeashItem(LeashItem.BROWN, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> RED_CLICKER = ITEMS.register("red_clicker", () -> new LeashItem(LeashItem.RED, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> ORANGE_CLICKER = ITEMS.register("orange_clicker", () -> new LeashItem(LeashItem.ORANGE, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> YELLOW_CLICKER = ITEMS.register("yellow_clicker", () -> new LeashItem(LeashItem.YELLOW, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> LIME_CLICKER = ITEMS.register("lime_clicker", () -> new LeashItem(LeashItem.LIME, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> GREEN_CLICKER = ITEMS.register("green_clicker", () -> new LeashItem(LeashItem.GREEN, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> CYAN_CLICKER = ITEMS.register("cyan_clicker", () -> new LeashItem(LeashItem.CYAN, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> LIGHT_BLUE_CLICKER = ITEMS.register("light_blue_clicker", () -> new LeashItem(LeashItem.LIGHT_BLUE, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BLUE_CLICKER = ITEMS.register("blue_clicker", () -> new LeashItem(LeashItem.BLUE, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> PURPLE_CLICKER = ITEMS.register("purple_clicker", () -> new LeashItem(LeashItem.PURPLE, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> MAGENTA_CLICKER = ITEMS.register("magenta_clicker", () -> new LeashItem(LeashItem.MAGENTA, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> PINK_CLICKER = ITEMS.register("pink_clicker", () -> new LeashItem(LeashItem.PINK, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> RAINBOW_CLICKER = ITEMS.register("rainbow_clicker", () -> new LeashItem(LeashItem.RAINBOW, new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> WHITE_YARN = ITEMS.register("white_yarn", () -> new YarnItem(YarnItem.WHITE, new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> LIGHT_GRAY_YARN = ITEMS.register("light_gray_yarn", () -> new YarnItem(YarnItem.LIGHT_GRAY, new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> GRAY_YARN = ITEMS.register("gray_yarn", () -> new YarnItem(YarnItem.GRAY, new Item.Properties().stacksTo(16)));
@@ -259,6 +277,24 @@ public class PurrfectItems {
                 ItemProperties.register(PINK_LEASH.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
                 ItemProperties.register(RAINBOW_LEASH.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
                 ItemProperties.register(CHAIN_LEASH.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+
+                ItemProperties.register(WHITE_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(LIGHT_GRAY_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(GRAY_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(BLACK_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(BROWN_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(RED_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(ORANGE_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(YELLOW_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(LIME_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(GREEN_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(CYAN_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(LIGHT_BLUE_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(BLUE_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(PURPLE_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(MAGENTA_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(PINK_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
+                ItemProperties.register(RAINBOW_CLICKER.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> LeashItem.isActive(stack, level) ? 1 : 0);
 
                 ItemProperties.register(SILLY_TAG.get(), new ResourceLocation("active"), (stack, level, entity, seed) -> SillyTagItem.hasTag(stack) ? 1 : 0);
             });

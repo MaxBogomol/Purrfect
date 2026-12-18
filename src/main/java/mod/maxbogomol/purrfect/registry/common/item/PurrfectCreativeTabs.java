@@ -266,7 +266,7 @@ public class PurrfectCreativeTabs {
 
             //TAGS
             addInSub(event, TAGS, PurrfectItems.SILLY_TAG);
-            addInSub(event, TAGS, SillyTagItem.getAllItems(PurrfectItems.SILLY_TAG.get()));
+            addInSub(TAGS, SillyTagItem.getAllItems(PurrfectItems.SILLY_TAG.get()));
 
             //FLAGS
             addInSub(event, FLAGS, PurrfectItems.FLAGPOLE);

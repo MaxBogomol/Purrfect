@@ -349,6 +349,9 @@
   "_comment_6": "Sounds",
   "sounds.purrfect.collar_bell": "Collar bell ringing",
 
+  "sounds.purrfect.clicker_click_press": "Clicker clicks",
+  "sounds.purrfect.clicker_click_release": "Clicker releases",
+
   "_comment_7": "Entities",
   "entity.purrfect.yarn": "Yarn",
 

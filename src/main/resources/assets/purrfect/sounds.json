@@ -11,5 +11,8 @@
   "sodium_hit": {"sounds": ["purrfect:blocks/sodium/step1", "purrfect:blocks/sodium/step2", "purrfect:blocks/sodium/step3"], "subtitle": "subtitles.block.generic.hit"},
   "sodium_fall": {"sounds": ["purrfect:blocks/sodium/step1", "purrfect:blocks/sodium/step2", "purrfect:blocks/sodium/step3"], "subtitle": "subtitles.block.generic.fall"},
 
-  "collar_bell": {"sounds": ["purrfect:collar/bell1", "purrfect:collar/bell2", "purrfect:collar/bell3", "purrfect:collar/bell4", "purrfect:collar/bell5", "purrfect:collar/bell6"], "subtitle": "sounds.purrfect.collar_bell"}
+  "collar_bell": {"sounds": ["purrfect:collar/bell1", "purrfect:collar/bell2", "purrfect:collar/bell3", "purrfect:collar/bell4", "purrfect:collar/bell5", "purrfect:collar/bell6"], "subtitle": "sounds.purrfect.collar_bell"},
+
+  "clicker_click_press": {"sounds": ["purrfect:clicker/click_press1", "purrfect:clicker/click_press2", "purrfect:clicker/click_press3"], "subtitle": "sounds.purrfect.clicker_click_press"},
+  "clicker_click_release": {"sounds": ["purrfect:clicker/click_release1", "purrfect:clicker/click_release2", "purrfect:clicker/click_release3"], "subtitle": "sounds.purrfect.clicker_click_release"}
 }

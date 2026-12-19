@@ -26,6 +26,9 @@ public class PurrfectSounds {
 
     public static final RegistryObject<SoundEvent> COLLAR_BELL = SOUND_EVENTS.register("collar_bell", () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Purrfect.MOD_ID, "collar_bell")));
 
+    public static final RegistryObject<SoundEvent> CLICKER_CLICK_PRESS = SOUND_EVENTS.register("clicker_click_press", () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Purrfect.MOD_ID, "clicker_click_press")));
+    public static final RegistryObject<SoundEvent> CLICKER_CLICK_RELEASE = SOUND_EVENTS.register("clicker_click_release", () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Purrfect.MOD_ID, "clicker_click_release")));
+
     public static final ForgeSoundType OPTIFINE = new ForgeSoundType(1f, 1f, OPTIFINE_BREAK, OPTIFINE_STEP, OPTIFINE_PLACE, OPTIFINE_HIT, OPTIFINE_FALL);
     public static final ForgeSoundType SODIUM = new ForgeSoundType(1f, 1f, SODIUM_BREAK, SODIUM_STEP, SODIUM_PLACE, SODIUM_HIT, SODIUM_FALL);
     

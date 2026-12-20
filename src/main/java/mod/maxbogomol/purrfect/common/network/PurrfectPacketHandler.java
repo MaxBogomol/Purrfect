@@ -3,6 +3,7 @@ package mod.maxbogomol.purrfect.common.network;
 import mod.maxbogomol.fluffy_fur.common.network.PacketHandler;
 import mod.maxbogomol.purrfect.Purrfect;
 import mod.maxbogomol.purrfect.common.network.block.*;
+import mod.maxbogomol.purrfect.common.network.furry.FurryExcitedEffectPacket;
 import mod.maxbogomol.purrfect.common.network.furry.FurryPlayerUpdatePacket;
 import mod.maxbogomol.purrfect.common.network.item.PinkPetalsFlowerWreathPacket;
 import mod.maxbogomol.purrfect.integration.common.wizards_reborn.PurrfectWizardsReborn;
@@ -21,8 +22,11 @@ public class PurrfectPacketHandler extends PacketHandler {
 
     public static void init() {
         int id = 0;
-        BlahajHeartsPacket.register(HANDLER, id++);
         FurryPlayerUpdatePacket.register(HANDLER, id++);
+
+        FurryExcitedEffectPacket.register(HANDLER, id++);
+
+        BlahajHeartsPacket.register(HANDLER, id++);
         PinkPetalsFlowerWreathPacket.register(HANDLER, id++);
 
         HandcraftingOpenMenuPacket.register(HANDLER, id++);

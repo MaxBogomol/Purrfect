@@ -9,6 +9,7 @@ import mod.maxbogomol.purrfect.common.network.PurrfectPacketHandler;
 import mod.maxbogomol.purrfect.config.PurrfectServerConfig;
 import mod.maxbogomol.purrfect.integration.common.silly_oddities.SillyOdditiesReborn;
 import mod.maxbogomol.purrfect.integration.common.wizards_reborn.PurrfectWizardsReborn;
+import mod.maxbogomol.purrfect.registry.client.PurrfectParticles;
 import mod.maxbogomol.purrfect.registry.common.*;
 import mod.maxbogomol.purrfect.registry.common.block.PurrfectBlockEntities;
 import mod.maxbogomol.purrfect.registry.common.block.PurrfectBlocks;
@@ -44,6 +45,7 @@ public class Purrfect {
         PurrfectBlocks.register(eventBus);
         PurrfectBlockEntities.register(eventBus);
         PurrfectEntities.register(eventBus);
+        PurrfectParticles.register(eventBus);
         PurrfectSounds.register(eventBus);
         PurrfectMenuTypes.register(eventBus);
         PurrfectRecipes.register(eventBus);

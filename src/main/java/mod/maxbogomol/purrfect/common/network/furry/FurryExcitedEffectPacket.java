@@ -1,0 +1,88 @@
+package mod.maxbogomol.purrfect.common.network.furry;
+
+import mod.maxbogomol.fluffy_fur.client.particle.ParticleBuilder;
+import mod.maxbogomol.fluffy_fur.client.particle.data.ColorParticleData;
+import mod.maxbogomol.fluffy_fur.client.particle.data.GenericParticleData;
+import mod.maxbogomol.fluffy_fur.client.particle.data.SpinParticleData;
+import mod.maxbogomol.fluffy_fur.common.easing.Easing;
+import mod.maxbogomol.fluffy_fur.common.network.ClientPacket;
+import mod.maxbogomol.purrfect.registry.client.PurrfectParticles;
+import mod.maxbogomol.wizards_reborn.WizardsReborn;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+import java.awt.*;
+import java.util.UUID;
+import java.util.function.Supplier;
+
+public class FurryExcitedEffectPacket extends ClientPacket {
+    private final UUID uuid;
+    private final float r, g, b;
+
+    public FurryExcitedEffectPacket(UUID uuid, float r, float g, float b) {
+        this.uuid = uuid;
+        this.r = r;
+        this.g = g;
+        this.b = b;
+    }
+
+    public FurryExcitedEffectPacket(UUID uuid, Color color) {
+        this.uuid = uuid;
+        this.r = color.getRed() / 255f;
+        this.g = color.getGreen() / 255f;
+        this.b = color.getBlue() / 255f;
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void execute(Supplier<NetworkEvent.Context> context) {
+        Level level = WizardsReborn.proxy.getLevel();
+        Player player = level.getPlayerByUUID(uuid);
+        if (player != null) {
+            float headOffset = (float) (Math.toRadians(65) + Math.toRadians((random.nextFloat() - 0.5f) * 25f));
+            float offset = 0.2f;
+            boolean right = random.nextBoolean();
+
+            float yaw = (float) (Math.toRadians(player.getYRot()) + (Math.PI / 2) + (right ? headOffset : -headOffset));
+            float pitch = (float) ((Math.PI / 2f) + Math.toRadians((random.nextFloat() - 0.5f) * 25f));
+
+            float x = (float) Math.sin(pitch) * (float) Math.cos(yaw) * (player.getBbWidth() / 2f + offset);
+            float y = (float) Math.cos(pitch) * (player.getBbWidth() / 2f + offset);
+            float z = (float) Math.sin(pitch) * (float) Math.sin(yaw) * (player.getBbWidth() / 2f + offset);
+
+            double posX = player.getX() + x;
+            double posY = player.getY() + player.getEyeHeight() - y;
+            double posZ = player.getZ() + z;
+
+            ParticleBuilder.create(PurrfectParticles.EXCITED)
+                    .setColorData(ColorParticleData.create(r, g, b).build())
+                    .setTransparencyData(GenericParticleData.create(0.1f, 0.4f, 0).setEasing(Easing.QUINTIC_IN_OUT).build())
+                    .setScaleData(GenericParticleData.create(0.05f, 0.3f, 0.1f).setEasing(Easing.QUINTIC_IN_OUT).build())
+                    .setSpinData(SpinParticleData.create().setSpinOffset((float) Math.toRadians(right ? -75 : 75)).randomSpin(0.05f).setEasing(Easing.ELASTIC_IN_OUT).build())
+                    .setLifetime(15, 5)
+                    .randomVelocity(0.01f)
+                    .randomOffset(0.1f)
+                    .spawn(level, posX, posY, posZ);
+        }
+    }
+
+    public static void register(SimpleChannel instance, int index) {
+        instance.registerMessage(index, FurryExcitedEffectPacket.class, FurryExcitedEffectPacket::encode, FurryExcitedEffectPacket::decode, FurryExcitedEffectPacket::handle);
+    }
+
+    public void encode(FriendlyByteBuf buf) {
+        buf.writeUUID(uuid);
+        buf.writeFloat(r);
+        buf.writeFloat(g);
+        buf.writeFloat(b);
+    }
+
+    public static FurryExcitedEffectPacket decode(FriendlyByteBuf buf) {
+        return new FurryExcitedEffectPacket(buf.readUUID(), buf.readFloat(), buf.readFloat(), buf.readFloat());
+    }
+}

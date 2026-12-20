@@ -349,6 +349,9 @@
   "_comment_6": "Звуки",
   "sounds.purrfect.collar_bell": "Колокольчик ошейника звенит",
 
+  "sounds.purrfect.clicker_click_press": "Кликер кликает",
+  "sounds.purrfect.clicker_click_release": "Кликер отпущен",
+
   "_comment_7": "Существа",
   "entity.purrfect.yarn": "Клубок",
 

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "clicker",
+  "ingredients": [
+    {
+      "tag": "purrfect:dyeable_clickers"
+    },
+    {
+      "tag": "forge:dyes/cyan"
+    }
+  ],
+  "result": {
+    "item": "purrfect:cyan_clicker",
+    "count": 1
+  }
+}

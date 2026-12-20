@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "clicker",
+  "ingredients": [
+    {
+      "tag": "purrfect:dyeable_clickers"
+    },
+    {
+      "tag": "forge:dyes/magenta"
+    }
+  ],
+  "result": {
+    "item": "purrfect:magenta_clicker",
+    "count": 1
+  }
+}

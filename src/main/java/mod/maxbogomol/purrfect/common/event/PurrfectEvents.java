@@ -83,6 +83,7 @@ public class PurrfectEvents {
 
     @SubscribeEvent
     public void levelTick(TickEvent.LevelTickEvent event) {
+        FurryPlayerHandler.excitementTick(event);
         FurryPlayerHandler.leashedTick(event);
     }
 

@@ -15,9 +15,39 @@ import java.util.Map;
 import java.util.UUID;
 
 public class FurryPlayerImpl implements IFurryPlayer, INBTSerializable<CompoundTag> {
+    float excitement = 0;
+
     public Map<Integer, Player> leashedPlayers = new HashMap<>();
     public Map<Integer, UUID> leashedPlayersUUID = new HashMap<>();
     public Map<Integer, ItemStack> leashes = new HashMap<>();
+
+    @Override
+    public boolean isExcited() {
+        return excitement > 0;
+    }
+
+    @Override
+    public void addExcitement(float excitement) {
+        this.excitement = this.excitement + excitement;
+    }
+
+    @Override
+    public void removeExcitement(float excitement) {
+        this.excitement = this.excitement - excitement;
+        if (this.excitement < 0) {
+            this.excitement = 0;
+        }
+    }
+
+    @Override
+    public void setExcitement(float excitement) {
+        this.excitement = excitement;
+    }
+
+    @Override
+    public float getExcitement() {
+        return excitement;
+    }
 
     @Override
     public void setLeashedPlayer(int i, Player player) {
@@ -99,6 +129,7 @@ public class FurryPlayerImpl implements IFurryPlayer, INBTSerializable<CompoundT
         }
 
         CompoundTag wrapper = new CompoundTag();
+        wrapper.putFloat("excitement", getExcitement());
         wrapper.put("leashedPlayers", players);
         wrapper.put("leashedPlayersList", playersList);
         wrapper.put("leashes", items);
@@ -110,6 +141,10 @@ public class FurryPlayerImpl implements IFurryPlayer, INBTSerializable<CompoundT
     public void deserializeNBT(CompoundTag nbt) {
         clearLeashedPlayers();
         clearLeashes();
+
+        if (nbt.contains("excitement")) {
+            setExcitement(nbt.getFloat("excitement"));
+        }
 
         if (nbt.contains("leashedPlayers") && nbt.contains("leashedPlayersList") && nbt.contains("leashes")) {
             CompoundTag players = nbt.getCompound("leashedPlayers");

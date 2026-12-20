@@ -12,6 +12,12 @@ import java.util.UUID;
 public interface IFurryPlayer {
     Capability<IFurryPlayer> INSTANCE = CapabilityManager.get(new CapabilityToken<>() {});
 
+    boolean isExcited();
+    void addExcitement(float excitement);
+    void removeExcitement(float excitement);
+    void setExcitement(float excitement);
+    float getExcitement();
+
     void setLeashedPlayer(int i, Player player);
     Player getLeashedPlayer(int i);
 

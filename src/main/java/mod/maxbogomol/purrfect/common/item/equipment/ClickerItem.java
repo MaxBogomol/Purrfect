@@ -1,7 +1,6 @@
 package mod.maxbogomol.purrfect.common.item.equipment;
 
-import mod.maxbogomol.purrfect.common.network.PurrfectPacketHandler;
-import mod.maxbogomol.purrfect.common.network.furry.FurryExcitedEffectPacket;
+import mod.maxbogomol.purrfect.common.furry.FurryPlayerHandler;
 import mod.maxbogomol.purrfect.registry.common.PurrfectSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -10,14 +9,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -36,7 +33,9 @@ public class ClickerItem extends Item {
         if (!level.isClientSide) {
             SoundEvent soundEvent = PurrfectSounds.CLICKER_CLICK_PRESS.get();
             level.playSound(null, player.getX(), player.getY() + (player.getBbHeight() / 2f), player.getZ(), soundEvent, SoundSource.PLAYERS, 1.0f, 1.0f);
-            PurrfectPacketHandler.sendToTracking(level, player.blockPosition(), new FurryExcitedEffectPacket(player.getUUID(), new Color(DyeColor.YELLOW.getMapColor().col)));
+
+            FurryPlayerHandler.showExcitementEffect(player);
+            FurryPlayerHandler.addExcitement(player, 100);
         }
 
         player.startUsingItem(hand);

@@ -4,14 +4,12 @@ import mod.maxbogomol.purrfect.Purrfect;
 import mod.maxbogomol.purrfect.common.capability.IFurryPlayer;
 import mod.maxbogomol.purrfect.common.item.equipment.LeashItem;
 import mod.maxbogomol.purrfect.common.network.PurrfectPacketHandler;
-import mod.maxbogomol.purrfect.common.network.furry.FurryExcitedEffectPacket;
 import mod.maxbogomol.purrfect.common.network.furry.FurryPlayerUpdatePacket;
 import mod.maxbogomol.purrfect.config.PurrfectServerConfig;
 import mod.maxbogomol.purrfect.registry.common.item.PurrfectItemTags;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -24,27 +22,15 @@ import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-public class FurryPlayerHandler {
-    public static void excitementTick(TickEvent.LevelTickEvent event) {
+public class FurryLeashHandler {
+    public static void levelTick(TickEvent.LevelTickEvent event) {
         Level level = event.level;
         if (!level.isClientSide()) {
             for (Player player : level.players()) {
-                if (isExcited(player)) {
-                    removeExcitement(player, 10);
-                }
-            }
-        }
-    }
-
-    public static void leashedTick(TickEvent.LevelTickEvent event) {
-        Level level = event.level;
-        if (!level.isClientSide()) {
-            for (Player player : level.players()) {
-                Map<Integer, Player> leashedPlayers = FurryPlayerHandler.getLeashedPlayers(player);
-                Map<Integer, ItemStack> leashes = FurryPlayerHandler.getLeashes(player);
+                Map<Integer, Player> leashedPlayers = FurryLeashHandler.getLeashedPlayers(player);
+                Map<Integer, ItemStack> leashes = FurryLeashHandler.getLeashes(player);
                 for (int index : leashedPlayers.keySet()) {
                     boolean breakLeash = false;
                     Player target = leashedPlayers.get(index);
@@ -62,8 +48,8 @@ public class FurryPlayerHandler {
                         breakLeash = true;
                     }
                     if (breakLeash) {
-                        FurryPlayerHandler.setLeashedPlayer(player, index, null);
-                        FurryPlayerHandler.setLeash(player, index, null);
+                        FurryLeashHandler.setLeashedPlayer(player, index, null);
+                        FurryLeashHandler.setLeash(player, index, null);
                         if (target != null) level.playSound(null, target.position().x(), target.position().y(), target.position().z(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 1f, 1f);
                     } else {
                         if (Math.sqrt(target.distanceToSqr(player)) > PurrfectServerConfig.LEASH_MIN_DISTANCE.get()) {
@@ -88,7 +74,7 @@ public class FurryPlayerHandler {
         } else {
             Player player = Purrfect.proxy.getPlayer();
             if (player != null && player.isAlive()) {
-                Map<Integer, Player> leashedPlayers = FurryPlayerHandler.getLeashedPlayers(player);
+                Map<Integer, Player> leashedPlayers = FurryLeashHandler.getLeashedPlayers(player);
                 if (leashedPlayers != null) {
                     for (int index : leashedPlayers.keySet()) {
                         if (!level.players().contains(leashedPlayers.get(index))) {
@@ -114,48 +100,6 @@ public class FurryPlayerHandler {
         }
 
         return !items.isEmpty();
-    }
-
-    public static void showExcitementEffect(Player player) {
-        float excitement = FurryPlayerHandler.getExcitement(player);
-        float g = excitement / 1000f;
-        g = 1.0f - g;
-        g = Mth.clamp(g, 0.0f, 1.0f);
-        PurrfectPacketHandler.sendToTracking(player.level(), player.blockPosition(), new FurryExcitedEffectPacket(player.getUUID(), 1.0f, g, 0));
-    }
-
-    public static boolean isExcited(Player player) {
-        AtomicBoolean isExcited = new AtomicBoolean(false);
-        player.getCapability(IFurryPlayer.INSTANCE, null).ifPresent((s) -> {
-            isExcited.set(s.isExcited());
-        });
-        return isExcited.get();
-    }
-
-    public static void addExcitement(Player player, float excitement) {
-        player.getCapability(IFurryPlayer.INSTANCE, null).ifPresent((s) -> {
-            s.addExcitement(excitement);
-        });
-    }
-
-    public static void removeExcitement(Player player, float excitement) {
-        player.getCapability(IFurryPlayer.INSTANCE, null).ifPresent((s) -> {
-            s.removeExcitement(excitement);
-        });
-    }
-
-    public static void setExcitement(Player player, float excitement) {
-        player.getCapability(IFurryPlayer.INSTANCE, null).ifPresent((s) -> {
-            s.setExcitement(excitement);
-        });
-    }
-
-    public static float getExcitement(Player player) {
-        AtomicReference<Float> excitement = new AtomicReference<>((float) 0);
-        player.getCapability(IFurryPlayer.INSTANCE, null).ifPresent((s) -> {
-            excitement.set(s.getExcitement());
-        });
-        return excitement.get();
     }
 
     public static void setLeashedPlayer(Player player, int i, Player leashedPlayer) {

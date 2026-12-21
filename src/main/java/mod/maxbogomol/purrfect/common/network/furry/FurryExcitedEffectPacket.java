@@ -1,6 +1,8 @@
 package mod.maxbogomol.purrfect.common.network.furry;
 
+import mod.maxbogomol.fluffy_fur.client.particle.GenericParticle;
 import mod.maxbogomol.fluffy_fur.client.particle.ParticleBuilder;
+import mod.maxbogomol.fluffy_fur.client.particle.behavior.ParticleBehavior;
 import mod.maxbogomol.fluffy_fur.client.particle.data.ColorParticleData;
 import mod.maxbogomol.fluffy_fur.client.particle.data.GenericParticleData;
 import mod.maxbogomol.fluffy_fur.client.particle.data.SpinParticleData;
@@ -11,6 +13,7 @@ import mod.maxbogomol.wizards_reborn.WizardsReborn;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.NetworkEvent;
@@ -18,6 +21,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 import java.awt.*;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class FurryExcitedEffectPacket extends ClientPacket {
@@ -44,30 +48,30 @@ public class FurryExcitedEffectPacket extends ClientPacket {
         Level level = WizardsReborn.proxy.getLevel();
         Player player = level.getPlayerByUUID(uuid);
         if (player != null) {
-            float headOffset = (float) (Math.toRadians(65) + Math.toRadians((random.nextFloat() - 0.5f) * 25f));
-            float offset = 0.2f;
+            float offset = (player.getBbWidth() / 2f) + 0.2f;
             boolean right = random.nextBoolean();
 
-            float yaw = (float) (Math.toRadians(player.getYRot()) + (Math.PI / 2) + (right ? headOffset : -headOffset));
-            float pitch = (float) ((Math.PI / 2f) + Math.toRadians((random.nextFloat() - 0.5f) * 25f));
-
-            float x = (float) Math.sin(pitch) * (float) Math.cos(yaw) * (player.getBbWidth() / 2f + offset);
-            float y = (float) Math.cos(pitch) * (player.getBbWidth() / 2f + offset);
-            float z = (float) Math.sin(pitch) * (float) Math.sin(yaw) * (player.getBbWidth() / 2f + offset);
-
-            double posX = player.getX() + x;
-            double posY = player.getY() + player.getEyeHeight() - y;
-            double posZ = player.getZ() + z;
+            Player finalPlayer = player;
+            final Consumer<GenericParticle> playerTarget = p -> {
+                Vec3 playerPos = finalPlayer.position();
+                playerPos = playerPos.add(0, player.getEyeHeight(), 0);
+                p.setPosition(playerPos);
+            };
 
             ParticleBuilder.create(PurrfectParticles.EXCITED)
+                    .setBehavior(ParticleBehavior.create()
+                            .setXSpinData(SpinParticleData.create().randomOffsetDegrees(-5, 5).build())
+                            .setYSpinData(SpinParticleData.create().setSpinOffsetDegrees(right ? 25 : -25).randomOffsetDegrees(-15, 15).build())
+                            .setZSpinData(SpinParticleData.create().setSpinOffsetDegrees(right ? 0 : 180).randomOffsetDegrees(-10, 10).randomSpin(0.01f).build())
+                            .setXOffsetData(GenericParticleData.create(offset).build())
+                            .enableCamera()
+                            .build())
                     .setColorData(ColorParticleData.create(r, g, b).build())
                     .setTransparencyData(GenericParticleData.create(0.1f, 0.4f, 0).setEasing(Easing.QUINTIC_IN_OUT).build())
                     .setScaleData(GenericParticleData.create(0.05f, 0.3f, 0.1f).setEasing(Easing.QUINTIC_IN_OUT).build())
-                    .setSpinData(SpinParticleData.create().setSpinOffset((float) Math.toRadians(right ? -75 : 75)).randomSpin(0.05f).setEasing(Easing.ELASTIC_IN_OUT).build())
+                    .addRenderActor(playerTarget)
                     .setLifetime(15, 5)
-                    .randomVelocity(0.01f)
-                    .randomOffset(0.1f)
-                    .spawn(level, posX, posY, posZ);
+                    .spawn(level, player.getX(), player.getY() + player.getEyeHeight(), player.getZ());
         }
     }
 

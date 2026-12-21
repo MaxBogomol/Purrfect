@@ -1,6 +1,6 @@
 package mod.maxbogomol.purrfect.common.item.equipment;
 
-import mod.maxbogomol.purrfect.common.furry.FurryPlayerHandler;
+import mod.maxbogomol.purrfect.common.furry.FurryExcitementHandler;
 import mod.maxbogomol.purrfect.registry.common.PurrfectSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -34,8 +34,8 @@ public class ClickerItem extends Item {
             SoundEvent soundEvent = PurrfectSounds.CLICKER_CLICK_PRESS.get();
             level.playSound(null, player.getX(), player.getY() + (player.getBbHeight() / 2f), player.getZ(), soundEvent, SoundSource.PLAYERS, 1.0f, 1.0f);
 
-            FurryPlayerHandler.showExcitementEffect(player);
-            FurryPlayerHandler.addExcitement(player, 100);
+            FurryExcitementHandler.showExcitementEffect(player);
+            FurryExcitementHandler.addExcitement(player, 100);
         }
 
         player.startUsingItem(hand);

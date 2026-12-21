@@ -3,7 +3,8 @@ package mod.maxbogomol.purrfect.common.event;
 import mod.maxbogomol.purrfect.Purrfect;
 import mod.maxbogomol.purrfect.common.capability.FurryPlayerProvider;
 import mod.maxbogomol.purrfect.common.capability.IFurryPlayer;
-import mod.maxbogomol.purrfect.common.furry.FurryPlayerHandler;
+import mod.maxbogomol.purrfect.common.furry.FurryExcitementHandler;
+import mod.maxbogomol.purrfect.common.furry.FurryLeashHandler;
 import mod.maxbogomol.purrfect.common.item.equipment.ShipkeyItem;
 import mod.maxbogomol.purrfect.common.item.equipment.curio.CollarItem;
 import mod.maxbogomol.purrfect.common.item.equipment.curio.FlowerWreathItem;
@@ -65,8 +66,8 @@ public class PurrfectEvents {
     @SubscribeEvent
     public void onEntityLeave(EntityLeaveLevelEvent event) {
         if (event.getEntity() instanceof Player player && !event.getLevel().isClientSide()) {
-            FurryPlayerHandler.clearLeashedPlayersLeave(player);
-            FurryPlayerHandler.clearLeashes(player);
+            FurryLeashHandler.clearLeashedPlayersLeave(player);
+            FurryLeashHandler.clearLeashes(player);
         }
     }
 
@@ -83,8 +84,8 @@ public class PurrfectEvents {
 
     @SubscribeEvent
     public void levelTick(TickEvent.LevelTickEvent event) {
-        FurryPlayerHandler.excitementTick(event);
-        FurryPlayerHandler.leashedTick(event);
+        FurryExcitementHandler.levelTick(event);
+        FurryLeashHandler.levelTick(event);
     }
 
     @SubscribeEvent

@@ -1,7 +1,7 @@
 package mod.maxbogomol.purrfect.common.item.equipment;
 
 import mod.maxbogomol.purrfect.Purrfect;
-import mod.maxbogomol.purrfect.common.furry.FurryPlayerHandler;
+import mod.maxbogomol.purrfect.common.furry.FurryLeashHandler;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -55,11 +55,11 @@ public class LeashItem extends Item {
 
         if (player.isShiftKeyDown()) {
             int slot = hand == InteractionHand.OFF_HAND ? player.getInventory().getContainerSize() - 1 : player.getInventory().selected;
-            Player t = FurryPlayerHandler.getLeashedPlayer(player, slot);
+            Player t = FurryLeashHandler.getLeashedPlayer(player, slot);
             if (t != null) {
                 if (!player.level().isClientSide()) {
-                    FurryPlayerHandler.setLeashedPlayer(player, slot, null);
-                    FurryPlayerHandler.setLeash(player, slot, null);
+                    FurryLeashHandler.setLeashedPlayer(player, slot, null);
+                    FurryLeashHandler.setLeash(player, slot, null);
                     level.playSound(null, t.position().x(), t.position().y(), t.position().z(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 1f, 1f);
                 }
                 return InteractionResultHolder.success(stack);
@@ -72,16 +72,16 @@ public class LeashItem extends Item {
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity interactionTarget, InteractionHand usedHand) {
         int slot = usedHand == InteractionHand.OFF_HAND ? player.getInventory().getContainerSize() - 1 : player.getInventory().selected;
-        Player t = FurryPlayerHandler.getLeashedPlayer(player, slot);
+        Player t = FurryLeashHandler.getLeashedPlayer(player, slot);
         if (interactionTarget instanceof Player target) {
-            if (t == null && FurryPlayerHandler.hasCollar(target)) {
+            if (t == null && FurryLeashHandler.hasCollar(target)) {
                 if (!player.level().isClientSide()) {
                     if (!hasUUID(stack)) {
                         generateUUID(stack);
                         player.setItemInHand(usedHand, stack);
                     }
-                    FurryPlayerHandler.setLeashedPlayer(player, slot, target);
-                    FurryPlayerHandler.setLeash(player, slot, stack);
+                    FurryLeashHandler.setLeashedPlayer(player, slot, target);
+                    FurryLeashHandler.setLeash(player, slot, stack);
                     player.level().playSound(null, target.position().x(), target.position().y(), target.position().z(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.PLAYERS, 1f, 1f);
                 }
                 return InteractionResult.SUCCESS;
@@ -94,7 +94,7 @@ public class LeashItem extends Item {
     public static boolean isActive(ItemStack stack, ClientLevel level) {
         if (level != null && hasUUID(stack)) {
             for (Player player : level.players()) {
-                Map<Integer, ItemStack> leashes = FurryPlayerHandler.getLeashes(player);
+                Map<Integer, ItemStack> leashes = FurryLeashHandler.getLeashes(player);
                 for (ItemStack leash : leashes.values()) {
                     UUID uuid = getUUID(leash);
                     if (uuid != null && uuid.equals(getUUID(stack))) return true;

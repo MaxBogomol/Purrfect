@@ -6,7 +6,7 @@ import mod.maxbogomol.fluffy_fur.client.render.RenderBuilder;
 import mod.maxbogomol.fluffy_fur.client.render.trail.TrailPoint;
 import mod.maxbogomol.fluffy_fur.util.RenderUtil;
 import mod.maxbogomol.purrfect.Purrfect;
-import mod.maxbogomol.purrfect.common.furry.FurryPlayerHandler;
+import mod.maxbogomol.purrfect.common.furry.FurryLeashHandler;
 import mod.maxbogomol.purrfect.common.item.equipment.LeashItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -46,8 +46,8 @@ public class LeashRenderHandler {
 
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_WEATHER) {
             for (Player player : level.players()) {
-                Map<Integer, Player> leashedPlayers = FurryPlayerHandler.getLeashedPlayers(player);
-                Map<Integer, ItemStack> leashes = FurryPlayerHandler.getLeashes(player);
+                Map<Integer, Player> leashedPlayers = FurryLeashHandler.getLeashedPlayers(player);
+                Map<Integer, ItemStack> leashes = FurryLeashHandler.getLeashes(player);
                 if (leashedPlayers != null && leashes != null) {
                     for (int index : leashedPlayers.keySet()) {
                         Player target = leashedPlayers.get(index);

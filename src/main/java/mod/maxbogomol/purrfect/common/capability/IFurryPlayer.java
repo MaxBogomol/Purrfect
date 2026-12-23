@@ -18,6 +18,12 @@ public interface IFurryPlayer {
     void setExcitement(float excitement);
     float getExcitement();
 
+    boolean isExcitedCooldown();
+    void addExcitementCooldown(float cooldown);
+    void removeExcitementCooldown(float cooldown);
+    void setExcitementCooldown(float cooldown);
+    float getExcitementCooldown();
+
     void setLeashedPlayer(int i, Player player);
     Player getLeashedPlayer(int i);
 

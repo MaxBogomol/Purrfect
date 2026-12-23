@@ -16,6 +16,7 @@ import java.util.UUID;
 
 public class FurryPlayerImpl implements IFurryPlayer, INBTSerializable<CompoundTag> {
     float excitement = 0;
+    float excitementCooldown = 0;
 
     public Map<Integer, Player> leashedPlayers = new HashMap<>();
     public Map<Integer, UUID> leashedPlayersUUID = new HashMap<>();
@@ -47,6 +48,34 @@ public class FurryPlayerImpl implements IFurryPlayer, INBTSerializable<CompoundT
     @Override
     public float getExcitement() {
         return excitement;
+    }
+
+    @Override
+    public boolean isExcitedCooldown() {
+        return excitementCooldown > 0;
+    }
+
+    @Override
+    public void addExcitementCooldown(float cooldown) {
+        this.excitementCooldown = this.excitementCooldown + cooldown;
+    }
+
+    @Override
+    public void removeExcitementCooldown(float cooldown) {
+        this.excitementCooldown = this.excitementCooldown - cooldown;
+        if (this.excitementCooldown < 0) {
+            this.excitementCooldown = 0;
+        }
+    }
+
+    @Override
+    public void setExcitementCooldown(float cooldown) {
+        this.excitementCooldown = cooldown;
+    }
+
+    @Override
+    public float getExcitementCooldown() {
+        return excitementCooldown;
     }
 
     @Override

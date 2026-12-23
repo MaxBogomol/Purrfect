@@ -2,6 +2,7 @@ package mod.maxbogomol.purrfect.common.entity;
 
 import mod.maxbogomol.fluffy_fur.client.render.trail.TrailPoint;
 import mod.maxbogomol.fluffy_fur.client.render.trail.TrailPointBuilder;
+import mod.maxbogomol.purrfect.common.furry.FurryExcitementHandler;
 import mod.maxbogomol.purrfect.registry.common.entity.PurrfectEntities;
 import mod.maxbogomol.purrfect.registry.common.item.PurrfectItems;
 import net.minecraft.sounds.SoundEvents;
@@ -138,6 +139,13 @@ public class YarnEntity extends ThrowableItemProjectile {
             push(vec.x(), 0.3f, vec.z());
             hurtMarked = true;
             sound();
+
+            if (!level().isClientSide()) {
+                if (source.getEntity() instanceof Player player) {
+                    FurryExcitementHandler.addExcitementWithEffect(player, 10);
+                    FurryExcitementHandler.setExcitementCooldown(player, 100);
+                }
+            }
             return true;
         }
         return false;

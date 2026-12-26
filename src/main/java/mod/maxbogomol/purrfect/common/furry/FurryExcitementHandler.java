@@ -1,10 +1,12 @@
 package mod.maxbogomol.purrfect.common.furry;
 
+import mod.maxbogomol.fluffy_fur.common.block.plush.PlushBlock;
 import mod.maxbogomol.purrfect.common.capability.IFurryPlayer;
 import mod.maxbogomol.purrfect.common.network.PurrfectPacketHandler;
 import mod.maxbogomol.purrfect.common.network.furry.FurryExcitedEffectPacket;
 import mod.maxbogomol.purrfect.common.network.furry.FurryPlayerUpdatePacket;
 import mod.maxbogomol.purrfect.registry.common.PurrfectMobEffects;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -13,7 +15,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,10 +26,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class FurryExcitementHandler {
-    public static int MIN_OVERWHELMED = 1000;
-    public static int MAX_OVERWHELMED = 2000;
+    public static int MIN_OVERWHELMED = 2500;
+    public static int MAX_OVERWHELMED = 3000;
     public static int STANDARD_EXCITEMENT_COOLDOWN = 100;
-    public static int OVERWHELMED_EXCITEMENT_COOLDOWN = 1000;
+    public static int OVERWHELMED_EXCITEMENT_COOLDOWN = 1100;
     public static int EXCITED_EFFECT_STEP = 100;
 
     public static final Random random = new Random();
@@ -60,6 +64,19 @@ public class FurryExcitementHandler {
         }
     }
 
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        Level level = event.getLevel();
+        if (!level.isClientSide()) {
+            Player player = event.getEntity();
+            BlockPos pos = event.getPos();
+            BlockState blockState = level.getBlockState(pos);
+            if (blockState.getBlock() instanceof PlushBlock) {
+                FurryExcitementHandler.addExcitementWithEffect(player, 5);
+                FurryExcitementHandler.setExcitementCooldown(player);
+            }
+        }
+    }
+
     public static boolean canAddExcitement(Player player) {
         return getExcitement(player) <= MAX_OVERWHELMED;
     }
@@ -79,7 +96,7 @@ public class FurryExcitementHandler {
 
     public static void showExcitedEffect(Player player) {
         float excitement = FurryExcitementHandler.getExcitement(player);
-        float g = excitement / 1000f;
+        float g = excitement / MAX_OVERWHELMED;
         g = 1.0f - g;
         g = Mth.clamp(g, 0.0f, 1.0f);
         PurrfectPacketHandler.sendToTracking(player.level(), player.blockPosition(), new FurryExcitedEffectPacket(player.getUUID(), 1.0f, g, 0));

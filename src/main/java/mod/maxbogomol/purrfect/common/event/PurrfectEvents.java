@@ -28,6 +28,7 @@ import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class PurrfectEvents {
@@ -74,6 +75,11 @@ public class PurrfectEvents {
     @SubscribeEvent
     public void onEntityJump(LivingEvent.LivingJumpEvent event) {
         CollarItem.onEntityJump(event);
+    }
+
+    @SubscribeEvent
+    public void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        FurryExcitementHandler.onRightClickBlock(event);
     }
 
     @SubscribeEvent

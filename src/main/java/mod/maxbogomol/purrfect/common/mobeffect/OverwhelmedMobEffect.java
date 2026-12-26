@@ -14,16 +14,17 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeColor;
 
 import java.awt.*;
 import java.util.Random;
 
 public class OverwhelmedMobEffect extends MobEffect {
+    public static Color effectColor = new Color(163, 82, 163);
+
     public static final Random random = new Random();
 
     public OverwhelmedMobEffect() {
-        super(MobEffectCategory.BENEFICIAL, 0xfcfadd);
+        super(MobEffectCategory.BENEFICIAL, 0xa352a3);
         addAttributeModifier(Attributes.MOVEMENT_SPEED, "5749BE66-48D3-4B96-A0BF-7C45D75C2B93", -0.5f, AttributeModifier.Operation.MULTIPLY_TOTAL);
         addAttributeModifier(Attributes.ATTACK_SPEED, "47BBF163-FD3F-409C-B44E-5C3B35845203", -0.5f, AttributeModifier.Operation.MULTIPLY_TOTAL);
     }
@@ -34,7 +35,7 @@ public class OverwhelmedMobEffect extends MobEffect {
             if (random.nextFloat() < 0.08f) {
                 ParticleBuilder.create(PurrfectParticles.OVERWHELMED)
                         .setRenderType(random.nextBoolean() ? FluffyFurRenderTypes.TRANSLUCENT_PARTICLE : FluffyFurRenderTypes.ADDITIVE_PARTICLE)
-                        .setColorData(ColorParticleData.create(new Color(DyeColor.PURPLE.getMapColor().col)).build())
+                        .setColorData(ColorParticleData.create(effectColor).build())
                         .setTransparencyData(GenericParticleData.create(0.1f, 0.4f, 0).setEasing(Easing.QUINTIC_IN_OUT).build())
                         .setScaleData(GenericParticleData.create(0.1f, 0.3f, 0).setEasing(Easing.QUINTIC_IN_OUT).build())
                         .setSpinData(SpinParticleData.create().randomOffset().randomSpin(0.25f).build())

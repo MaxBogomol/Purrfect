@@ -2,6 +2,7 @@ package mod.maxbogomol.purrfect.common.item;
 
 import mod.maxbogomol.purrfect.Purrfect;
 import mod.maxbogomol.purrfect.common.entity.YarnEntity;
+import mod.maxbogomol.purrfect.common.furry.FurryExcitementHandler;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -50,6 +51,13 @@ public class YarnItem extends Item {
 
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
+        }
+
+        if (!level.isClientSide()) {
+            if (FurryExcitementHandler.canAddExcitement(player)) {
+                FurryExcitementHandler.addExcitementWithEffect(player, 25);
+                FurryExcitementHandler.setExcitementCooldown(player);
+            }
         }
 
         return InteractionResultHolder.success(stack);

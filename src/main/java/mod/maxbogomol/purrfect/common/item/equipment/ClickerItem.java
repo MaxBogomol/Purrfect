@@ -27,9 +27,11 @@ public class ClickerItem extends Item {
             SoundEvent soundEvent = PurrfectSounds.CLICKER_CLICK_PRESS.get();
             level.playSound(null, player.getX(), player.getY() + (player.getBbHeight() / 2f), player.getZ(), soundEvent, SoundSource.PLAYERS, 1.0f, 1.0f);
 
-            FurryExcitementHandler.showExcitedEffect(player);
-            FurryExcitementHandler.addExcitement(player, 50);
-            FurryExcitementHandler.setExcitementCooldown(player, 100);
+            if (FurryExcitementHandler.canAddExcitement(player)) {
+                FurryExcitementHandler.showExcitedEffect(player);
+                FurryExcitementHandler.addExcitement(player, 50);
+                FurryExcitementHandler.setExcitementCooldown(player);
+            }
         }
 
         player.startUsingItem(hand);
@@ -44,9 +46,11 @@ public class ClickerItem extends Item {
                     SoundEvent soundEvent = PurrfectSounds.CLICKER_CLICK_RELEASE.get();
                     level.playSound(null, player.getX(), player.getY() + (player.getBbHeight() / 2f), player.getZ(), soundEvent, SoundSource.PLAYERS, 1.0f, 1.0f);
 
-                    FurryExcitementHandler.playExcitedSound(player);
-                    FurryExcitementHandler.addExcitement(player, 50);
-                    FurryExcitementHandler.setExcitementCooldown(player, 100);
+                    if (FurryExcitementHandler.canAddExcitement(player)) {
+                        FurryExcitementHandler.playExcitedSound(player);
+                        FurryExcitementHandler.addExcitement(player, 50);
+                        FurryExcitementHandler.setExcitementCooldown(player);
+                    }
                 }
             }
         }

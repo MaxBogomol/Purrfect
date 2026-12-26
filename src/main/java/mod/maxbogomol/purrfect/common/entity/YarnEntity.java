@@ -142,8 +142,10 @@ public class YarnEntity extends ThrowableItemProjectile {
 
             if (!level().isClientSide()) {
                 if (source.getEntity() instanceof Player player) {
-                    FurryExcitementHandler.addExcitementWithEffect(player, 10);
-                    FurryExcitementHandler.setExcitementCooldown(player, 100);
+                    if (FurryExcitementHandler.canAddExcitement(player)) {
+                        FurryExcitementHandler.addExcitementWithEffect(player, 10);
+                        FurryExcitementHandler.setExcitementCooldown(player);
+                    }
                 }
             }
             return true;

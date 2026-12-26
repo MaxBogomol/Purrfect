@@ -1,27 +1,20 @@
 package mod.maxbogomol.purrfect.common.furry;
 
-import mod.maxbogomol.fluffy_fur.client.particle.ParticleBuilder;
-import mod.maxbogomol.fluffy_fur.client.particle.data.ColorParticleData;
-import mod.maxbogomol.fluffy_fur.client.particle.data.GenericParticleData;
-import mod.maxbogomol.fluffy_fur.client.particle.data.SpinParticleData;
-import mod.maxbogomol.fluffy_fur.common.easing.Easing;
-import mod.maxbogomol.fluffy_fur.registry.client.FluffyFurRenderTypes;
 import mod.maxbogomol.purrfect.common.capability.IFurryPlayer;
 import mod.maxbogomol.purrfect.common.network.PurrfectPacketHandler;
 import mod.maxbogomol.purrfect.common.network.furry.FurryExcitedEffectPacket;
 import mod.maxbogomol.purrfect.common.network.furry.FurryPlayerUpdatePacket;
-import mod.maxbogomol.purrfect.registry.client.PurrfectParticles;
+import mod.maxbogomol.purrfect.registry.common.PurrfectMobEffects;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -29,6 +22,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class FurryExcitementHandler {
+    public static int MIN_OVERWHELMED = 1000;
+    public static int MAX_OVERWHELMED = 2000;
+    public static int STANDARD_EXCITEMENT_COOLDOWN = 100;
+    public static int OVERWHELMED_EXCITEMENT_COOLDOWN = 1000;
+    public static int EXCITED_EFFECT_STEP = 100;
+
     public static final Random random = new Random();
 
     public static List<SoundEvent> standardExcitedSounds = new ArrayList<>();
@@ -37,41 +36,45 @@ public class FurryExcitementHandler {
         Level level = event.level;
         if (!level.isClientSide()) {
             for (Player player : level.players()) {
+                if (getExcitement(player) >= MIN_OVERWHELMED) {
+                    if (!player.hasEffect(PurrfectMobEffects.OVERWHELMED.get())) {
+                        player.addEffect(new MobEffectInstance(PurrfectMobEffects.OVERWHELMED.get(), -1, 0, true, false));
+                        if (getExcitementCooldown(player) < OVERWHELMED_EXCITEMENT_COOLDOWN) {
+                            setExcitementCooldown(player, OVERWHELMED_EXCITEMENT_COOLDOWN);
+                        }
+                    }
+                } else {
+                    if (player.hasEffect(PurrfectMobEffects.OVERWHELMED.get())) {
+                        player.removeEffect(PurrfectMobEffects.OVERWHELMED.get());
+                    }
+                }
+
                 if (!isExcitedCooldown(player)) {
                     if (isExcited(player)) {
-                        removeExcitement(player, 10);
+                        removeExcitement(player, 2);
                     }
                 } else {
                     removeExcitementCooldown(player, 1);
                 }
             }
-        } else {
-            for (Player player : level.players()) {
-                if (getExcitement(player) >= 1000) {
-                    if (random.nextFloat() < 0.08f) {
-                        ParticleBuilder.create(PurrfectParticles.OVERWHELMED)
-                                .setRenderType(random.nextBoolean() ? FluffyFurRenderTypes.TRANSLUCENT_PARTICLE : FluffyFurRenderTypes.ADDITIVE_PARTICLE)
-                                .setColorData(ColorParticleData.create(new Color(DyeColor.PURPLE.getMapColor().col)).build())
-                                .setTransparencyData(GenericParticleData.create(0.1f, 0.4f, 0).setEasing(Easing.QUINTIC_IN_OUT).build())
-                                .setScaleData(GenericParticleData.create(0.1f, 0.3f, 0).setEasing(Easing.QUINTIC_IN_OUT).build())
-                                .setSpinData(SpinParticleData.create().randomOffset().randomSpin(0.25f).build())
-                                .setLifetime(35, 40)
-                                .randomVelocity(0.05f)
-                                .flatRandomOffset(player.getBbWidth(), player.getBbWidth(), player.getBbWidth())
-                                .spawn(player.level(), player.getX(), player.getY() + player.getEyeHeight(), player.getZ());
-                    }
-                }
-            }
         }
     }
 
+    public static boolean canAddExcitement(Player player) {
+        return getExcitement(player) <= MAX_OVERWHELMED;
+    }
+
     public static void addExcitementWithEffect(Player player, float excitement) {
-        float firstExcitement = getExcitement(player) % 100;
+        float firstExcitement = getExcitement(player) % EXCITED_EFFECT_STEP;
         addExcitement(player, excitement);
-        if (firstExcitement + excitement >= 100) {
+        if (firstExcitement + excitement >= EXCITED_EFFECT_STEP) {
             FurryExcitementHandler.showExcitedEffect(player);
             FurryExcitementHandler.playExcitedSound(player);
         }
+    }
+
+    public static void setExcitementCooldown(Player player) {
+        setExcitementCooldown(player, STANDARD_EXCITEMENT_COOLDOWN);
     }
 
     public static void showExcitedEffect(Player player) {

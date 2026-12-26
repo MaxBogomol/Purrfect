@@ -346,19 +346,22 @@
   "lore.purrfect.silly_tag.tag": "Тэг:",
   "lore.purrfect.silly_tag.gender": "Выбери свой Гендер!",
 
-  "_comment_6": "Звуки",
+  "_comment_6": "Эффекты мобов",
+  "effect.purrfect.overwhelmed": "Ошеломление",
+
+  "_comment_7": "Звуки",
   "sounds.purrfect.collar_bell": "Колокольчик ошейника звенит",
 
   "sounds.purrfect.clicker_click_press": "Кликер кликает",
   "sounds.purrfect.clicker_click_release": "Кликер отпущен",
 
-  "_comment_7": "Существа",
+  "_comment_8": "Существа",
   "entity.purrfect.yarn": "Клубок",
 
-  "_comment_8": "Меню Пушистого Меха",
+  "_comment_9": "Меню Пушистого Меха",
   "mod_description.purrfect": "Purrfect - мод про фурри, для фурри, от фурри. \n Добавляет фармацевтику и фурри штучки.",
 
-  "_comment_9": "Конфиги",
+  "_comment_10": "Конфиги",
   "config.server.purrfect.leash": "Leash",
   "config.server.purrfect.leash.breakableLeash": "Breakable Leash",
   "config.server.purrfect.leash.breakableLeash.desc": "Enables leash breaking at maximum distance.",

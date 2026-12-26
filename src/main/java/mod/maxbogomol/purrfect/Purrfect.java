@@ -49,6 +49,7 @@ public class Purrfect {
         PurrfectSounds.register(eventBus);
         PurrfectMenuTypes.register(eventBus);
         PurrfectRecipes.register(eventBus);
+        PurrfectMobEffects.register(eventBus);
 
         PurrfectWizardsReborn.init(eventBus);
         SillyOdditiesReborn.init(eventBus);

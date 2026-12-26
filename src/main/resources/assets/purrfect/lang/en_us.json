@@ -346,19 +346,22 @@
   "lore.purrfect.silly_tag.tag": "Tag:",
   "lore.purrfect.silly_tag.gender": "Choose your Gender!",
 
-  "_comment_6": "Sounds",
+  "_comment_6": "Mob Effects",
+  "effect.purrfect.overwhelmed": "Overwhelmed",
+
+  "_comment_7": "Sounds",
   "sounds.purrfect.collar_bell": "Collar bell ringing",
 
   "sounds.purrfect.clicker_click_press": "Clicker clicks",
   "sounds.purrfect.clicker_click_release": "Clicker releases",
 
-  "_comment_7": "Entities",
+  "_comment_8": "Entities",
   "entity.purrfect.yarn": "Yarn",
 
-  "_comment_8": "Fluffy Fur Menu",
+  "_comment_9": "Fluffy Fur Menu",
   "mod_description.purrfect": "Purrfect - a mod about furries, for furries, from furry. \n Adds Pharmacy and furry things.",
 
-  "_comment_9": "Config",
+  "_comment_10": "Config",
   "config.server.purrfect.leash": "Leash",
   "config.server.purrfect.leash.breakableLeash": "Breakable Leash",
   "config.server.purrfect.leash.breakableLeash.desc": "Enables leash breaking at maximum distance.",

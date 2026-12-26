@@ -70,7 +70,9 @@ public class FurryPlayerImpl implements IFurryPlayer, INBTSerializable<CompoundT
 
     @Override
     public void setExcitementCooldown(float cooldown) {
-        this.excitementCooldown = cooldown;
+        if (this.excitementCooldown < cooldown) {
+            this.excitementCooldown = cooldown;
+        }
     }
 
     @Override

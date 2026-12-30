@@ -1,6 +1,7 @@
 package mod.maxbogomol.purrfect.common.item.equipment;
 
 import mod.maxbogomol.purrfect.Purrfect;
+import mod.maxbogomol.purrfect.common.furry.FurryExcitementHandler;
 import mod.maxbogomol.purrfect.common.furry.FurryLeashHandler;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.nbt.CompoundTag;
@@ -61,6 +62,11 @@ public class LeashItem extends Item {
                     FurryLeashHandler.setLeashedPlayer(player, slot, null);
                     FurryLeashHandler.setLeash(player, slot, null);
                     level.playSound(null, t.position().x(), t.position().y(), t.position().z(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 1f, 1f);
+
+                    if (FurryExcitementHandler.canAddExcitement(t)) {
+                        FurryExcitementHandler.addExcitementWithEffect(t, 50);
+                        FurryExcitementHandler.setExcitementCooldown(t);
+                    }
                 }
                 return InteractionResultHolder.success(stack);
             }

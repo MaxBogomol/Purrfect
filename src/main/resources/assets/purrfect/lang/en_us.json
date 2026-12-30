@@ -343,6 +343,9 @@
   "_comment_5": "Items lore",
   "lore.purrfect.collar.locked": "Locked",
 
+  "lore.purrfect.clicker.bound": "Bound to %s",
+  "lore.purrfect.clicker.unknown": "Unknown Pet!",
+
   "lore.purrfect.silly_tag.tag": "Tag:",
   "lore.purrfect.silly_tag.gender": "Choose your Gender!",
 

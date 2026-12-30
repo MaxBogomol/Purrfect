@@ -343,6 +343,9 @@
   "_comment_5": "Лор предметов",
   "lore.purrfect.collar.locked": "Заперто",
 
+  "lore.purrfect.clicker.bound": "Привязан к %s",
+  "lore.purrfect.clicker.unknown": "Неизвестный питомец!",
+
   "lore.purrfect.silly_tag.tag": "Тэг:",
   "lore.purrfect.silly_tag.gender": "Выбери свой Гендер!",
 

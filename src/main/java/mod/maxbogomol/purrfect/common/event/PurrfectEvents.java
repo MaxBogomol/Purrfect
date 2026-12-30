@@ -5,6 +5,7 @@ import mod.maxbogomol.purrfect.common.capability.FurryPlayerProvider;
 import mod.maxbogomol.purrfect.common.capability.IFurryPlayer;
 import mod.maxbogomol.purrfect.common.furry.FurryExcitementHandler;
 import mod.maxbogomol.purrfect.common.furry.FurryLeashHandler;
+import mod.maxbogomol.purrfect.common.item.equipment.ClickerItem;
 import mod.maxbogomol.purrfect.common.item.equipment.ShipkeyItem;
 import mod.maxbogomol.purrfect.common.item.equipment.curio.CollarItem;
 import mod.maxbogomol.purrfect.common.item.equipment.curio.FlowerWreathItem;
@@ -80,6 +81,11 @@ public class PurrfectEvents {
     @SubscribeEvent
     public void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         FurryExcitementHandler.onRightClickBlock(event);
+    }
+
+    @SubscribeEvent
+    public void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        ClickerItem.onEntityInteract(event);
     }
 
     @SubscribeEvent

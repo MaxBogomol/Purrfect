@@ -4,6 +4,7 @@ import mod.maxbogomol.fluffy_fur.common.block.plush.PlushBlock;
 import mod.maxbogomol.purrfect.common.capability.IFurryPlayer;
 import mod.maxbogomol.purrfect.common.network.PurrfectPacketHandler;
 import mod.maxbogomol.purrfect.common.network.furry.FurryExcitedEffectPacket;
+import mod.maxbogomol.purrfect.common.network.furry.FurryOverwhelmedEffectPacket;
 import mod.maxbogomol.purrfect.common.network.furry.FurryPlayerUpdatePacket;
 import mod.maxbogomol.purrfect.registry.common.PurrfectMobEffects;
 import net.minecraft.core.BlockPos;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -32,6 +34,8 @@ public class FurryExcitementHandler {
     public static int OVERWHELMED_EXCITEMENT_COOLDOWN = 1100;
     public static int EXCITED_EFFECT_STEP = 100;
 
+    public static Color overwhelmedColor = new Color(163, 82, 163);
+
     public static final Random random = new Random();
 
     public static List<SoundEvent> standardExcitedSounds = new ArrayList<>();
@@ -42,7 +46,7 @@ public class FurryExcitementHandler {
             for (Player player : level.players()) {
                 if (getExcitement(player) >= MIN_OVERWHELMED) {
                     if (!player.hasEffect(PurrfectMobEffects.OVERWHELMED.get())) {
-                        player.addEffect(new MobEffectInstance(PurrfectMobEffects.OVERWHELMED.get(), -1, 0, true, false));
+                        player.addEffect(new MobEffectInstance(PurrfectMobEffects.OVERWHELMED.get(), -1, 0, false, false, true));
                         if (getExcitementCooldown(player) < OVERWHELMED_EXCITEMENT_COOLDOWN) {
                             setExcitementCooldown(player, OVERWHELMED_EXCITEMENT_COOLDOWN);
                         }
@@ -71,8 +75,10 @@ public class FurryExcitementHandler {
             BlockPos pos = event.getPos();
             BlockState blockState = level.getBlockState(pos);
             if (blockState.getBlock() instanceof PlushBlock) {
-                FurryExcitementHandler.addExcitementWithEffect(player, 5);
-                FurryExcitementHandler.setExcitementCooldown(player);
+                if (FurryExcitementHandler.canAddExcitement(player)) {
+                    FurryExcitementHandler.addExcitementWithEffect(player, 5);
+                    FurryExcitementHandler.setExcitementCooldown(player);
+                }
             }
         }
     }
@@ -106,6 +112,10 @@ public class FurryExcitementHandler {
         setStandardExcitedSounds();
         SoundEvent soundEvent = standardExcitedSounds.get(random.nextInt(0, standardExcitedSounds.size()));
         player.level().playSound(null, player.getX(), player.getY() + player.getEyeHeight(), player.getZ(), soundEvent, SoundSource.PLAYERS, 1.0f, 1.0f);
+    }
+
+    public static void showOverwhelmedEffect(Player player) {
+        PurrfectPacketHandler.sendToTracking(player.level(), player.blockPosition(), new FurryOverwhelmedEffectPacket(player.getUUID(), overwhelmedColor));
     }
 
     public static void setStandardExcitedSounds() {

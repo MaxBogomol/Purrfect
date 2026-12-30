@@ -36,7 +36,7 @@ public class ClickerItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
 
         if (!level.isClientSide) {
-            if (player.isShiftKeyDown()) {
+            if (player.isShiftKeyDown() && isBounded(stack)) {
                 CompoundTag nbt = stack.getOrCreateTag();
                 nbt.putBoolean("bounded", false);
                 level.playSound(null, player.position().x(), player.position().y(), player.position().z(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 1f, 1.5f);

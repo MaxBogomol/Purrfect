@@ -1,6 +1,6 @@
 {
   "type": "purrfect:handcrafting_sorting",
-  "weight": 9100,
+  "weight": 9000,
   "recipes": [
     "purrfect:handcrafting/optifine_block",
     "purrfect:handcrafting/sodium_block"

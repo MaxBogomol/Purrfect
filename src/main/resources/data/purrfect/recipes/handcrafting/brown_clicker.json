@@ -1,0 +1,21 @@
+{
+  "type": "purrfect:handcrafting",
+  "output": {
+    "item": "purrfect:brown_clicker",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:terracotta"
+      },
+      "count": 5
+    },
+    {
+      "ingredient": {
+        "tag": "minecraft:buttons"
+      },
+      "count": 1
+    }
+  ]
+}

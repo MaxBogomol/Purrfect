@@ -39,6 +39,7 @@ public class ClickerItem extends Item {
             if (player.isShiftKeyDown()) {
                 CompoundTag nbt = stack.getOrCreateTag();
                 nbt.putBoolean("bounded", false);
+                level.playSound(null, player.position().x(), player.position().y(), player.position().z(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 1f, 1.5f);
             }
 
             SoundEvent soundEvent = PurrfectSounds.CLICKER_CLICK_PRESS.get();
@@ -135,7 +136,7 @@ public class ClickerItem extends Item {
                     CompoundTag nbt = stack.getOrCreateTag();
                     nbt.putBoolean("bounded", true);
                     nbt.putUUID("pet", target.getUUID());
-                    player.level().playSound(null, target.position().x(), target.position().y(), target.position().z(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.PLAYERS, 1f, 1f);
+                    player.level().playSound(null, target.position().x(), target.position().y(), target.position().z(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.PLAYERS, 1f, 1.5f);
                 }
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.SUCCESS);
